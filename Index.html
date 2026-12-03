@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>কাজের স্ট্যাটাস</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f2f4f7;
+    }
+    .card {
+      width: 300px;
+      background: #ffffff;
+      border: 2px solid #1f2937;
+      border-radius: 8px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .task-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 22px;
+      line-height: 1.4;
+    }
+    #doneBtn {
+      background: #ffffff;
+      color: #1d4ed8;
+      border: 2px solid #1d4ed8;
+      padding: 10px 26px;
+      font-size: 18px;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    #doneBox {
+      display: none;
+      margin-top: 10px;
+    }
+    .done-text {
+      font-size: 19px;
+      font-weight: 700;
+      color: #15803d;
+      margin-bottom: 14px;
+    }
+    .wa-link {
+      display: inline-block;
+      background: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="taskName" class="task-title">বাগানের ভ্যালি রেডি</div>
+    <button id="doneBtn" onclick="markComplete()">হয়েছে</button>
+
+    <div id="doneBox">
+      <div class="done-text">কাজটি কমপ্লিট</div>
+      <a id="waBtn" class="wa-link" href="#">হোয়াটসঅ্যাপে খবর পাঠান</a>
+    </div>
+  </div>
+
+  <script>
+    // এখানে নিজের WhatsApp নম্বর দিন (দেশের কোডসহ, + বা স্পেস ছাড়া)
+    const OWNER_PHONE = "919876543210";
+
+    function markComplete() {
+      const taskText = document.getElementById("taskName").innerText.trim();
+      document.getElementById("doneBtn").style.display = "none";
+      document.getElementById("doneBox").style.display = "block";
+
+      const msg = encodeURIComponent("✅ " + taskText + " — কাজটি কমপ্লিট");
+      const waUrl = "https://wa.me/" + OWNER_PHONE + "?text=" + msg;
+
+      const waBtn = document.getElementById("waBtn");
+      waBtn.href = waUrl;
+
+      // ক্লিক করার সাথে সাথেই WhatsApp খোলার চেষ্টা করবে
+      window.location.href = waUrl;
+    }
+  </script>
+</body>
+</html>
