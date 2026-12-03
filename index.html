@@ -76,21 +76,30 @@
   <script>
     // এখানে নিজের WhatsApp নম্বর দিন (দেশের কোডসহ, + বা স্পেস ছাড়া)
     const OWNER_PHONE = "919593369700";
+<script>
+  // এখানে নিজের WhatsApp নম্বর দিন (দেশের কোডসহ, + বা স্পেস ছাড়া)
+  const OWNER_PHONE = "919876543210";
 
-    function markComplete() {
-      const taskText = document.getElementById("taskName").innerText.trim();
-      document.getElementById("doneBtn").style.display = "none";
-      document.getElementById("doneBox").style.display = "block";
+  // লিংকের শেষে ?task= থাকলে সেটি কাজের নাম হিসেবে নেবে
+  const params = new URLSearchParams(window.location.search);
+  const urlTask = params.get("task");
+  if (urlTask) {
+    document.getElementById("taskName").innerText = urlTask;
+  }
 
-      const msg = encodeURIComponent("✅ " + taskText + " — কাজটি কমপ্লিট");
-      const waUrl = "https://wa.me/" + OWNER_PHONE + "?text=" + msg;
+  function markComplete() {
+    const taskText = document.getElementById("taskName").innerText.trim();
+    document.getElementById("doneBtn").style.display = "none";
+    document.getElementById("doneBox").style.display = "block";
 
-      const waBtn = document.getElementById("waBtn");
-      waBtn.href = waUrl;
+    const msg = encodeURIComponent("✅ " + taskText + " — কাজটি কমপ্লিট");
+    const waUrl = "https://wa.me/" + OWNER_PHONE + "?text=" + msg;
 
-      // ক্লিক করার সাথে সাথেই WhatsApp খোলার চেষ্টা করবে
-      window.location.href = waUrl;
-    }
+    const waBtn = document.getElementById("waBtn");
+    waBtn.href = waUrl;
+
+    window.location.href = waUrl;
+  }
   </script>
 </body>
 </html>
